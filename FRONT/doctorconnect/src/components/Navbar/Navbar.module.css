@@ -1,0 +1,83 @@
+/* ESTILOS PARA EL CONTENEDOR PADRE */
+.containerNav{
+    box-sizing: border-box;
+    width: 250px;
+    padding: 24px;
+    border: 1px solid #000;
+}
+
+/* CONTENEDOR DEL TÍTULO */
+.titleContainer{
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* ESTILOS PARA HAMBURGUESA */
+.menuContainer{
+    display: none;
+}
+
+.menuItem{
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: #000;
+    margin-bottom: 3px;
+}
+
+/* ETIQUETA UL */
+.navList{
+    padding: 0;
+    padding-top: 40px;
+    list-style-type: none;
+}
+
+/* ETIQUETA LI */
+.navListItem{
+    border: 1px solid #000;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    transition: background-color .3s ease;
+
+    & a{
+        padding: 8px 6px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #1a1d2e;
+    }
+}
+
+.navListItem:hover{
+    background-color: #eaeaea;
+}
+
+
+/* MEDIA QUERIES */
+@media (max-width: 768px){
+    .containerNav{
+        height: 70px;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .menuContainer{
+        display: block;
+    }
+
+    .nav{
+        position: fixed;
+        width: 300px;
+        right: -350px;
+        transition: rigth 1.5s ease;
+    }
+
+    .nav.active{
+        right: 0;
+        top: 70px;
+    }
+}

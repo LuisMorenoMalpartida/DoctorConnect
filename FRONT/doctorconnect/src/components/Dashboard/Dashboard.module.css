@@ -1,0 +1,48 @@
+/* ESTILOS DASHBOARD */
+.title{
+    margin-bottom: 30px;
+}
+
+.datesContainer{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 30px 8px;
+}
+
+/* CONTAINER DE PRÓXIMAS CITAS */
+.appointmentsContainer{
+    box-sizing: border-box;
+    width: 400px;
+    padding: 16px;
+
+    & a{
+        margin-top: 10px;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        padding: 8px;
+        color: #fff;
+        border-radius: 8px;
+        background-color: #6c63ff;
+    }
+}
+
+.appointmentsDate{
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+}
+
+.date{
+    display: flex;
+    gap: 8px;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 500px){
+    .appointmentsContainer{
+        width: 100%;
+    }
+}

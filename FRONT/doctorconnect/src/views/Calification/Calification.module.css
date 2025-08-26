@@ -1,0 +1,14 @@
+.contentContainer{
+    display: flex;
+}
+
+.mainContainer{
+    flex: 1;
+    padding: 24px;
+}
+
+@media (max-width: 768px){
+    .contentContainer{
+        display: block;
+    }
+}
