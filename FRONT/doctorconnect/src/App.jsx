@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import DashboardView from './views/DashboardView';
 import Patients from './views/Patients';
 import Citas from './views/Citas';
+import Calification from './views/Calification';
 
 function App() {
   return (
@@ -10,7 +11,8 @@ function App() {
       <Routes>
         <Route path='/' element={<DashboardView />} />
         <Route path='/patients' element={<Patients />} />
-        <Route path='appointments' element={<Citas />} />
+        <Route path='/appointments' element={<Citas />} />
+        <Route path='/calification' element={<Calification />} />
       </Routes>
     </Router>
   )
