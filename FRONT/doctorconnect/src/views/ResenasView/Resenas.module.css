@@ -1,0 +1,83 @@
+/* Resenas.module.css */
+
+.container {
+  padding: 40px 20px;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+.title {
+  font-size: 2rem;
+  text-align: center;
+  font-weight: bold;
+  color: #111827;
+}
+
+.subtitle {
+  text-align: center;
+  margin-bottom: 40px;
+  color: #6b7280;
+  font-size: 1.1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  justify-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;  
+}
+
+.card:hover {
+  transform: scale(1.05); 
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); 
+}
+
+.name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 4px;
+}
+
+.specialty {
+  color: #6b7280;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+}
+
+.stars {
+  margin: 8px 0;
+  font-size: 1.2rem;
+}
+
+.fullStar {
+  color: #fbbf24;
+}
+
+.emptyStar {
+  color: #e5e7eb;
+}
+
+.rating,
+.reviews {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+
+
+

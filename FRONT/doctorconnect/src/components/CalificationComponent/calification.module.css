@@ -1,0 +1,153 @@
+.container {
+  width: 100vw;
+  min-height: 100vh;
+  background-color: #f0f5ff;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+  color: #222;
+  padding: 40px 50px 40px 100px; 
+}
+
+.content {
+  max-width: 900px;
+  width: 100%;
+}
+
+
+.detailsImageWrapper {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+
+.detailsCard {
+  background-color: white;
+  padding: 25px 30px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+  flex: 1 1 300px;
+  min-width: 280px;
+}
+
+.detailsCard strong {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #111;
+}
+
+.detailsCard p {
+  margin: 6px 0;
+  font-weight: 600;
+  color: #555;
+}
+
+.detailsCard p b {
+  font-weight: 700;
+  color: #222;
+}
+
+/* Imagen */
+.imageContainer {
+  flex: 1 1 350px;
+  min-width: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+}
+
+.imageContainer img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Tipografía */
+.heading1 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+}
+
+.paragraph {
+  font-size: 1.1rem;
+  margin-top: 0;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+.heading2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  font-weight: 900;
+}
+
+/* Estrellas */
+.stars {
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  padding: 10px 11px;
+  width: max-content;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  font-size: 2.8rem;
+  color: #ddd;
+  margin-bottom: 15px;
+}
+
+.star {
+  cursor: pointer;
+  margin-right: 10px;
+  user-select: none;
+  transition: color 0.3s ease;
+  font-size: 2.2rem;
+  color: #ccc;
+}
+
+.star.filled {
+  color: #7a76ff;
+}
+
+/* Botón enviar */
+.sendButton {
+  margin-top: 20px;
+  background-color: #c5c4d6;
+  color: white;
+  border: none;
+  padding: 14px 40px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1.1rem;
+  transition: background-color 0.3s ease;
+}
+
+.sendButton:hover:enabled {
+  background-color: #574fd9;
+}
+
+.sendButton:disabled {
+  cursor: not-allowed;
+}
+
+
+@media (max-width: 700px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .detailsImageWrapper {
+    flex-direction: column;
+  }
+
+  .detailsCard,
+  .imageContainer {
+    min-width: 100%;
+  }
+}
+
