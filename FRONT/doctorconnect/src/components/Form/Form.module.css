@@ -1,0 +1,44 @@
+.formContainer{
+    box-sizing: border-box;
+    width: 350px;
+    padding: 24px;
+    background-color: #eaeaea;
+    border-radius: 12px;
+}
+
+.title, .description{
+    text-align: center;
+}
+
+.title{
+    margin-bottom: 10px;
+}
+
+.description{
+    margin-bottom: 10px;
+}
+
+.label{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.input{
+    box-sizing: border-box;
+    width: 100%;
+    background-color: #fff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+}
+
+.button{
+    box-sizing: border-box;
+    margin: 16px 0;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: none;
+}

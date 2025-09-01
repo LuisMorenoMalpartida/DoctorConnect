@@ -3,13 +3,13 @@ export const getDate = (year, month, start=true) => {
     let newYear = year;
 
     if(start){
-        newMonth += 5;
+        newMonth += 4;
         if(newMonth > 12){
             newMonth -= 12;
             newYear += 1; 
         }
     } else {
-        newMonth -= 5;
+        newMonth -= 4;
         if(newMonth < 1){
             newMonth += 12;
             newYear -= 1;

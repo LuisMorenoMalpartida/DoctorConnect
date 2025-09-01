@@ -15,7 +15,7 @@ function Dashboard(){
             <h2 className={styles.title}>Dashboard</h2>
             <h3>Bienvenido, Dr. Smith</h3>
             <div className={styles.datesContainer}>
-                {dates.map(date => <Data number={date.number} description={date.description} />)}
+                {dates.map(date => <Data key={date.number} number={date.number} description={date.description} />)}
             </div>
             <GraphContainer />
             <div className={styles.appointmentsContainer}>

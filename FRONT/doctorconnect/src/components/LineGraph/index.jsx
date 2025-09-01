@@ -4,20 +4,6 @@ import styles from './LineGraph.module.css';
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend);
 
-const data = {
-  labels: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo'],
-  datasets: [
-    {
-      data: [50, 75, 60, 90, 100],
-      borderColor: '#1a1d2e',
-      tension: 0.4,
-      fill: false,
-      pointBackgroundColor: '#fff',
-      pointRadius: 4,
-    },
-  ],
-};
-
 const options = {
   responsive: true,
   plugins: {
@@ -27,7 +13,7 @@ const options = {
   },
   scales: {
     y: {
-      beginAtZero: true,
+      beginAtZero: false,
       ticks: {
         color: '#1a1d2e'
       },
@@ -40,8 +26,24 @@ const options = {
   },
 };
 
-function LineGraph(){
-    return <Line data={data} options={options} />;
+function LineGraph({months, values}){
+  const dataset = values.map(v => v.total);
+
+  const data = {
+    labels: months,
+    datasets: [
+      {
+        data: dataset,
+        borderColor: '#1a1d2e',
+        tension: 0.4,
+        fill: false,
+        pointBackgroundColor: '#fff',
+        pointRadius: 4,
+      },
+    ],
+  };
+
+  return <Line data={data} options={options} />;
 }
 
 export default LineGraph;

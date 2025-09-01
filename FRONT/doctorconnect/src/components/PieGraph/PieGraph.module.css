@@ -1,0 +1,31 @@
+.diseasesContainer{
+    display: flex;
+}
+
+.graphContainer{
+    flex: 1;
+    max-height: 200px;
+}
+
+.diseasesListContainer{
+    flex: 1;
+}
+
+.diseasesList{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    height: 100%;
+    margin: 0;
+}
+
+.diseaseItem{
+    padding: 0;
+    margin: 0;
+    font-size: 20px;
+}
+
+.diseaseItem::marker{
+    color: #f00;
+    font-size: 30px;
+}

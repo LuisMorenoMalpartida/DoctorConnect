@@ -6,6 +6,11 @@ import { Link } from 'react-router-dom';
 function Navbar(){
     const [navIsActive, setNavIsActive] = useState(false);
 
+    const handleClickSignOut = () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('medico');
+    }
+
     return(
         <div className={styles.containerNav}>
             <div className={styles.titleContainer}>
@@ -43,8 +48,8 @@ function Navbar(){
                             Estadísticas
                         </Link>
                     </li>
-                    <li className={styles.navListItem}>
-                        <Link to="/">
+                    <li className={styles.navListItem} onClick={handleClickSignOut}>
+                        <Link to="/log-in">
                             <LogOut color="#1a1d2e" />
                             Cerrar sesión
                         </Link>

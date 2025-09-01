@@ -1,0 +1,17 @@
+.table{
+    box-sizing: border-box;
+    border: 2px solid #eaeaea;
+    border-collapse: collapse;
+    margin: 20px auto;
+    width: 80%;
+    background-color: #fff;
+}
+
+.tr{
+    border-bottom: 1px solid #eaeaea;
+}
+
+.th{
+    padding: 10px;
+    text-align: left;
+}

@@ -19,10 +19,6 @@ h4{
     border: 1px solid #000;
 }
 
-.graph{
-    max-height: 200px;
-}
-
 /* CONTENEDOR DE FILTROS */
 .filterContainer{
     display: flex;

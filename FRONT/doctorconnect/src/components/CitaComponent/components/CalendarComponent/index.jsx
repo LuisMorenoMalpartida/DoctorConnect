@@ -3,17 +3,25 @@ import 'react-calendar/dist/Calendar.css';
 import Calendar from 'react-calendar';
 import BarGraph from '../../../BarGraph';
 import { getFullDate } from '../../../../utils/getFullDate';
+import { useGetPatientsByWeek } from '../../../../hooks/useGetPatientsByWeek';
 
-function CalendarComponent({onChange, date}){
-    const { completedDate, monthAndYear } = getFullDate(date);
+function CalendarComponent({onChange, date, yearAndMonth, medicoId}){
+    const { patientsByWeek, isLoading, error } = useGetPatientsByWeek(yearAndMonth, '68afb8171ee79a60f04b5cae');
+
+    console.log(patientsByWeek);
 
     return (
         <>
-            <h3>Calendar</h3>
+            <h3>Calendario</h3>
             <div>
                 <Calendar onChange={onChange} value={date} />
             </div>
-            <BarGraph />
+            <div className={styles.barGraphContainer}>
+                <h3>Pacientes por semana</h3>
+                { patientsByWeek && <BarGraph patientsByWeek={patientsByWeek} />}
+            </div>
+            
+            
         </>
     );
 }
