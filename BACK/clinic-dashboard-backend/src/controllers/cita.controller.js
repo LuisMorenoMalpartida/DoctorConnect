@@ -203,7 +203,7 @@ export const obtenerCitas = async (req, res) => {
     // Ejecutamos la consulta
     const citas = await Cita.find(filtro)
       .populate('medico', 'nombre especialidad')
-      .populate('paciente', 'nombre documento')
+      .populate('paciente', 'nombre documento edad')
       .sort({ fecha: 1, hora: 1 });
 
     res.json(citas);

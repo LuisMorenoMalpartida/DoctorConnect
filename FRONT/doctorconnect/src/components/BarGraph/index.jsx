@@ -12,7 +12,7 @@ function BarGraph({ patientsByWeek }){
             {
                 label: '# Pacientes',
                 data: values,
-                backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                backgroundColor: '#6c63ff',
                 borderColor: 'rgba(75, 192, 192, 1)',
                 borderWidth: 1
             }
@@ -23,7 +23,15 @@ function BarGraph({ patientsByWeek }){
         responsive: true,
         plugins: {
             legend: { position: 'top' },
-            title: { display: true, text: 'Pacientes por semana'}
+            title: { display: true, text: 'Pacientes por semana'}, 
+            datalabels: {
+            display: true,
+            color: '#fff',
+            font: {
+                size: 16,
+                weigth: 'bold',
+            }
+            }
         },
         scales: {
             y: { beginAtZero: true }

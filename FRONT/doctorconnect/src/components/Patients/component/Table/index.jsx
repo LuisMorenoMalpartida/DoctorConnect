@@ -21,7 +21,7 @@ function Table({ appointments, firts=true }){
             <tbody>
                 {appointments && (firts ? (
                     appointments.map((p, i)  => {
-                        if (i < 4) {
+                        if (i < 7) {
                             return <PatientTr key={p.nombre} patient={p} />
                         }
                     })

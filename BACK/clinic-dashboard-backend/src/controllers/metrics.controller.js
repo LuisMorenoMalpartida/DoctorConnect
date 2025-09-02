@@ -11,6 +11,7 @@
 import mongoose from 'mongoose';
 import Cita from '../models/Cita.js';
 import Paciente from '../models/Paciente.js';
+import { Op } from "sequelize";
 
 const toObjectId = (id) => (mongoose.isValidObjectId(id) ? new mongoose.Types.ObjectId(id) : null);
 
@@ -425,5 +426,83 @@ export const doctorPatientsByWeekAll = async (req, res) => {
   } catch (error) {
     console.error('doctorPatientsByWeekAll:', error);
     res.status(500).json({ message: 'Error al obtener pacientes por semana', error: error.message });
+  }
+};
+
+export const getCitasPorDoctorEnMesActual = async (req, res) => {
+  try {
+    // Obtener medicoId (soportando varios nombres por si la ruta usa otro param)
+    const medicoId = req.params.medicoId || req.params.doctorId || req.params.id || req.query.medicoId;
+    if (!medicoId || !mongoose.isValidObjectId(medicoId)) {
+      return res.status(400).json({ message: 'medicoId inválido' });
+    }
+
+    // Si viene ?month=YYYY-MM lo usamos, si no usamos la fecha actual (UTC)
+    let ref;
+    if (req.query.month) {
+      // Ej: "2025-09" -> crear 1ro de ese mes en UTC
+      const parts = req.query.month.split('-');
+      if (parts.length !== 2) return res.status(400).json({ message: 'month inválido. Usa YYYY-MM' });
+      const year = Number(parts[0]);
+      const month = Number(parts[1]) - 1;
+      if (isNaN(year) || isNaN(month)) return res.status(400).json({ message: 'month inválido. Usa YYYY-MM' });
+      ref = new Date(Date.UTC(year, month, 1));
+    } else {
+      const now = new Date();
+      ref = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+    }
+
+    const year = ref.getUTCFullYear();
+    const month = ref.getUTCMonth();
+
+    // Rango UTC: [start, end)
+    const start = new Date(Date.UTC(year, month, 1, 0, 0, 0, 0));
+    const end = new Date(Date.UTC(year, month + 1, 1, 0, 0, 0, 0));
+
+    // DEBUG: imprime los límites (borra luego)
+    console.log(`getCitasPorDoctorEnMesActual - medicoId=${medicoId} start=${start.toISOString()} end=${end.toISOString()}`);
+
+    // Contar documentos en rango (se usa new ObjectId para forzar casteo)
+    const cantidadCitas = await Cita.countDocuments({
+      medico: new mongoose.Types.ObjectId(medicoId),
+      fecha: { $gte: start, $lt: end }
+    });
+
+    return res.json({
+      medicoId,
+      mes: month + 1,
+      anio: year,
+      cantidadCitas
+    });
+  } catch (error) {
+    console.error('getCitasPorDoctorEnMesActual:', error);
+    return res.status(500).json({ message: 'Error al obtener citas del mes', error: error.message });
+  }
+};
+
+
+export const doctorAppointmentsToday = async (req, res) => {
+  try {
+    const medicoId = toObjectId(req.params.medicoId);
+    if (!medicoId) return res.status(400).json({ message: 'medicoId inválido' });
+
+    const now = new Date();
+    const start = startOfDayUTC(now); // 00:00:00 UTC de hoy
+    const end   = endOfDayUTC(now);   // 00:00:00 UTC de mañana
+
+    const cantidadCitas = await Cita.countDocuments({
+      medico: medicoId,
+      fecha: { $gte: start, $lt: end },
+    });
+
+    return res.json({
+      dia: start.getUTCDate(),
+      mes: start.getUTCMonth() + 1,      // 1..12
+      anio: start.getUTCFullYear(),
+      cantidadCitas,
+    });
+  } catch (error) {
+    console.error('doctorAppointmentsToday:', error);
+    return res.status(500).json({ message: 'Error al contar citas de hoy', error: error.message });
   }
 };

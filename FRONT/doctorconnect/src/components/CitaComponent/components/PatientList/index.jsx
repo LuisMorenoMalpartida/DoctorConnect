@@ -34,8 +34,8 @@ function PatientList({ date, medicoId }){
                         }
                     })}
                 </section>
-            ) : <p>No hay citas reservadas</p>} 
-            <button onClick={() => setIsActive(true)}>Ver todo</button>
+            ) : <p className={styles.paragraph}>No hay citas reservadas para hoy.</p>} 
+            <button onClick={() => setIsActive(true)} className={styles.button}>Ver todo</button>
             { isActive && (
                 <div className={styles.modalContainer} >
                     <div className={styles.modal}>
@@ -45,9 +45,11 @@ function PatientList({ date, medicoId }){
                                 <span onClick={() => setIsActive(false)} className={styles.close} >X</span>
                             </div>
                             <div className={styles.tableContainer}>
-                                {appointments.map(p => (
+                                {appointments.length > 0 ? (
+                                    appointments.map(p => (
                                     <Patient name={p.paciente.nombre} hour={p.hora} />
-                                ))}
+                                ))
+                                ) : <p>No hay citas reservadas para hoy.</p>}
                             </div>
                         </div>
                     </div>

@@ -10,5 +10,7 @@ router.get('/get-top-diseases', ctrl.getTopEnfermedades);
 router.get('/doctor/:medicoId/patients-by-week-all', ctrl.doctorPatientsByWeekAll);
 router.get('/doctor/:medicoId/appointments', ctrl.doctorAppointmentsByDay); // ?date=YYYY-MM-DD 
 router.get('/doctor/:medicoId/patients-by-week', ctrl.doctorPatientsByWeek); // ?month=YYYY-MM
+router.get('/citas-mes/:medicoId', ctrl.getCitasPorDoctorEnMesActual);
+router.get('/get-appointments-today/:medicoId', ctrl.doctorAppointmentsToday);
 
 export default router;

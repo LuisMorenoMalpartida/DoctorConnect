@@ -1,9 +1,6 @@
 import { Schema, model, connect } from 'mongoose';
 import { readFileSync } from 'fs';
 
-// Cambia aquí por tu string de conexión real de MongoDB Atlas
-const MONGODB_URI = 'mongodb+srv://nelson:6zDAMgKDdrAOCrkJ@doctor.nfmusku.mongodb.net/?retryWrites=true&w=majority&appName=doctor';
-
 // Define el esquema (debe coincidir con tu modelo en el backend)
 const citaSchema = new Schema({
   fecha: Date,

@@ -15,6 +15,14 @@ const options = {
     tooltip: {
       enabled: true,
     },
+    datalabels: {
+      display: true,
+      color: '#000',
+      font: {
+        size: 16,
+        weigth: 'bold',
+      }
+    }
   },
 };
 

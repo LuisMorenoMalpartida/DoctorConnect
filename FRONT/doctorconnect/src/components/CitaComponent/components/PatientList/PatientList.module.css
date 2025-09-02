@@ -2,6 +2,10 @@
     margin: 20px 0;
 }
 
+.paragraph{
+    margin: 12px 0;
+}
+
 .allAppointmentsContainer{
     top: 0;
     right: 0;
@@ -28,6 +32,7 @@
     border-radius: 16px;
     border: 1px solid #eaeaea;
     padding: 16px;
+    width: 400px;
 }
 
 .tableContainer{
@@ -85,6 +90,11 @@
     font-size: 16px;
 }
 
+.close:hover{
+    cursor: pointer;
+    opacity: 0.8;
+}
+
 
 /* ESTILOS PARA EL MODAL CONTENEDOR */
 .modalContainer{
@@ -115,6 +125,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-bottom: 16px;
 }
 
 .close{
@@ -132,6 +143,6 @@
 
 .tableContainer{
     box-sizing: border-box;
-    height: 70dvh;
+    max-height: 70dvh;
     overflow-y: auto;
 }
